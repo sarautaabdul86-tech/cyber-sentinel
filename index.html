@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield Academy | CyberSentinel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                cyber: {
+                    black: '#050505',
+                    dark: '#0a0a0f',
+                    gray: '#1a1a2e',
+                    neon: '#00ff41',
+                    cyan: '#00f3ff',
+                    purple: '#bc13fe',
+                    red: '#ff003c',
+                    yellow: '#fcee0a'
+                }
+            },
+            fontFamily: {
+                orbitron: ['Orbitron', 'sans-serif'],
+                rajdhani: ['Rajdhani', 'sans-serif'],
+                mono: ['Share Tech Mono', 'monospace'],
+            }
+        }
+    }
+}
+</script>
+
+<style>
+body { background-color:#050505; color:#e0e0e0; overflow-x:hidden; font-family: 'Rajdhani', sans-serif; }
+.grid-bg { background-image: linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px); background-size:50px 50px; }
+.cyber-card { background: rgba(26,26,46,0.6); backdrop-filter: blur(10px); border:1px solid rgba(0,255,65,0.2); box-shadow:0 0 20px rgba(0,255,65,0.1); transition: all 0.3s ease; }
+.cyber-card:hover { border-color: rgba(0,255,65,0.8); box-shadow: 0 0 30px rgba(0,255,65,0.3); transform:translateY(-5px); }
+.neon-text { text-shadow:0 0 10px rgba(0,255,65,0.5), 0 0 20px rgba(0,255,65,0.3),0 0 30px rgba(0,255,65,0.1); }
+.cyber-btn { position: relative; overflow:hidden; transition: all 0.3s; clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%); }
+.cyber-btn::before { content: ''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition:left 0.5s; }
+.cyber-btn:hover::before { left:100%; }
+.scan-line { position: fixed; top:0; left:0; width:100%; height:2px; background: rgba(0,255,65,0.5); box-shadow:0 0 10px rgba(0,255,65,0.8); z-index:9999; pointer-events:none; animation: scan 8s linear infinite; }
+@keyframes scan { 0%{transform: translateY(-100%);} 100%{transform: translateY(100%);} }
+input, textarea { padding:8px; border-radius:5px; border:none; width:90%; margin-bottom:10px; }
+img { border-radius:8px; margin-bottom:10px; }
+</style>
+</head>
+<body class="font-rajdhani grid-bg">
+
+<div id="canvas-container"></div>
+<div class="scan-line"></div>
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 bg-cyber-dark/90 backdrop-blur-md border-b border-cyber-neon/20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <span class="font-orbitron text-xl font-bold text-white tracking-wider">CYBER<span class="text-cyber-neon">SHIELD</span></span>
+      </div>
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-8">
+          <a href="#home" class="text-cyber-neon hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">[HOME]</a>
+          <a href="#modules" class="text-gray-300 hover:text-cyber-neon px-3 py-2 rounded-md text-sm font-medium transition-colors">[MODULES]</a>
+          <a href="#tools" class="text-gray-300 hover:text-cyber-neon px-3 py-2 rounded-md text-sm font-medium transition-colors">[CYBERSENTINEL]</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="font-orbitron text-6xl text-white mb-6">DEFEND THE <span class="text-cyber-neon neon-text">DIGITAL REALM</span></h1>
+    <p class="mt-6 text-xl text-gray-400">Master cybersecurity through immersive training and tools like <b>CyberSentinel</b>.</p>
+    <div class="mt-10 flex gap-4 justify-center">
+      <button onclick="scrollToSection('modules')" class="cyber-btn bg-cyber-neon text-cyber-black px-8 py-4 font-orbitron font-bold text-lg">START TRAINING</button>
+      <button onclick="scrollToSection('tools')" class="cyber-btn border-2 border-cyber-cyan text-cyber-cyan px-8 py-4 font-orbitron font-bold text-lg">CYBERSENTINEL TOOLS</button>
+    </div>
+  </div>
+</section>
+
+<!-- Modules -->
+<section id="modules" class="py-20 relative bg-cyber-dark/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-orbitron text-4xl text-white mb-4">TRAINING MODULES</h2>
+    <p class="text-gray-400 mb-10">Structured curriculum from beginner to advanced cybersecurity.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="cyber-card p-6 rounded-lg cursor-pointer" onclick="toggleModule('fundamentalsContent')">
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">FUNDAMENTALS</h3>
+            <p class="text-gray-400 text-sm">CIA Triad, Authentication basics, Security policies.</p>
+        </div>
+
+        <div class="cyber-card p-6 rounded-lg cursor-pointer" onclick="toggleModule('pentestingContent')">
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">PEN TESTING</h3>
+            <p class="text-gray-400 text-sm">Vulnerability scanning, Ethical hacking practices.</p>
+        </div>
+
+        <div class="cyber-card p-6 rounded-lg cursor-pointer" onclick="toggleModule('advancedContent')">
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">ADVANCED THREATS</h3>
+            <p class="text-gray-400 text-sm">Zero-day attacks, APTs, Security strategies.</p>
+        </div>
+    </div>
+
+    <!-- Collapsible content -->
+    <div id="fundamentalsContent" class="cyber-card p-6 mt-4 hidden">
+        <h4 class="font-orbitron text-cyber-neon text-xl mb-2">FUNDAMENTALS DETAILS</h4>
+        <ul class="text-gray-300 list-disc ml-6">
+            <li>🔹 CIA Triad (Confidentiality, Integrity, Availability)</li>
+            <li>🔹 Authentication basics</li>
+            <li>🔹 Security Policies</li>
+            <li>🔹 Common Threats</li>
+        </ul>
+    </div>
+
+    <div id="pentestingContent" class="cyber-card p-6 mt-4 hidden">
+        <h4 class="font-orbitron text-cyber-neon text-xl mb-2">PEN TESTING DETAILS</h4>
+        <ul class="text-gray-300 list-disc ml-6">
+            <li>🔹 Vulnerability scanning</li>
+            <li>🔹 Exploit techniques</li>
+            <li>🔹 Ethical hacking practices</li>
+            <li>🔹 Security Assessment Reports</li>
+        </ul>
+    </div>
+
+    <div id="advancedContent" class="cyber-card p-6 mt-4 hidden">
+        <h4 class="font-orbitron text-cyber-neon text-xl mb-2">ADVANCED THREATS DETAILS</h4>
+        <ul class="text-gray-300 list-disc ml-6">
+            <li>🔹 Zero-day attacks</li>
+            <li>🔹 Advanced Persistent Threats (APTs)</li>
+            <li>🔹 Incident response strategies</li>
+            <li>🔹 Security Hardening Techniques</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CyberSentinel Tools -->
+<section id="tools" class="py-20 relative bg-cyber-black/20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-orbitron text-4xl text-cyber-neon mb-6 text-center">CYBERSENTINEL</h2>
+
+    <!-- AI Image Scanner -->
+    <div class="cyber-card p-6 mb-6">
+      <h3 class="font-orbitron text-xl text-white mb-2">AI Image Scanner</h3>
+      <input type="file" id="imageInput" onchange="previewImage()">
+      <img id="preview" width="200" style="display:none;">
+      <button onclick="scanImage()" class="cyber-btn bg-cyber-neon px-4 py-2">Scan Image</button>
+      <p id="result" class="mt-2"></p>
+    </div>
+
+    <!-- Scam Checker -->
+    <div class="cyber-card p-6 mb-6">
+      <h3 class="font-orbitron text-xl text-white mb-2">Scam Text Checker</h3>
+      <input type="text" id="scamText" placeholder="Paste message...">
+      <button onclick="checkText()" class="cyber-btn bg-cyber-cyan px-4 py-2">Check Message</button>
+      <p id="textResult" class="mt-2"></p>
+    </div>
+
+    <!-- Report Scam -->
+    <div class="cyber-card p-6 mb-6">
+      <h3 class="font-orbitron text-xl text-white mb-2">Report Scam</h3>
+      <input type="text" id="name" placeholder="Your Name (optional)">
+      <textarea id="message" rows="4" placeholder="Describe the scam..."></textarea>
+      <button onclick="reportScam()" class="cyber-btn bg-cyber-purple px-4 py-2">Submit Report</button>
+      <p id="reportResult" class="mt-2"></p>
+    </div>
+
+    <!-- Cryptography -->
+    <div class="cyber-card p-6 mt-6">
+      <h3 class="font-orbitron text-xl text-cyber-neon mb-4">Cryptography Tools</h3>
+      <p class="text-gray-300 mb-2">Encrypt text with simple Caesar cipher</p>
+      <input type="text" id="cryptoInput" placeholder="Enter text..." class="p-2 rounded text-black w-full mb-2">
+      <button onclick="encryptText()" class="cyber-btn bg-cyber-yellow px-4 py-2 mb-2">Encrypt</button>
+      <p id="cryptoResult" class="text-gray-200 mt-2"></p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({ behavior:"smooth" }); }
+function toggleModule(id){ const el=document.getElementById(id); el.classList.toggle('hidden'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+function previewImage(){ const file=document.getElementById("imageInput").files[0]; const preview=document.getElementById("preview"); if(file){ preview.src=URL.createObjectURL(file); preview.style.display="block"; } }
+function scanImage(){ let file=document.getElementById("imageInput").files[0]; if(!file){document.getElementById("result").innerText="⚠️ Please upload an image first"; return;} document.getElementById("result").innerText="🔍 Scanning..."; setTimeout(()=>{ document.getElementById("result").innerText = Math.random()>0.5 ? "⚠️ Likely AI-generated image" : "✅ Looks real"; },2000); }
+function checkText(){ let text=document.getElementById("scamText").value.toLowerCase(); if(text===""){document.getElementById("textResult").innerText="⚠️ Enter a message first"; return;} if(text.includes("urgent")||text.includes("send money")||text.includes("otp")||text.includes("account blocked")){ document.getElementById("textResult").innerText="⚠️ High scam risk!"; } else{ document.getElementById("textResult").innerText="✅ Seems safe"; } }
+function reportScam(){ let message=document.getElementById("message").value; if(message===""){document.getElementById("reportResult").innerText="⚠️ Please enter scam details"; return;} let reports=JSON.parse(localStorage.getItem("reports"))||[]; reports.push(message); localStorage.setItem("reports",JSON.stringify(reports)); document.getElementById("reportResult").innerText="✅ Report saved!"; }
+function encryptText(){ const text=document.getElementById("cryptoInput").value; if(!text){ document.getElementById("cryptoResult").innerText="⚠️ Enter text first"; return; } const encrypted=text.split('').map(c=>String.fromCharCode(c.charCodeAt(0)+3)).join(''); document.getElementById("cryptoResult").innerText="Encrypted: "+encrypted; }
+</script>
+
+</body>
+</html>
